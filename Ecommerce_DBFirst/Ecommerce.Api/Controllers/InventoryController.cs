@@ -1,5 +1,5 @@
 using Ecommerce.Api.DTOs;
-using Ecommerce.Api.Services;
+using Ecommerce.Api.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Ecommerce.Api.Controllers

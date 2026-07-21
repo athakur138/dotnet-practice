@@ -1,0 +1,69 @@
+@model IEnumerable<Ecommerce_DBFirst.ViewModels.UserListItemVM>
+
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<p><a asp-action="Create" class="btn btn-primary">Create New User</a></p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Display Name</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Created (UTC)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var isSelf = string.Equals(item.Username, User.Identity!.Name, StringComparison.OrdinalIgnoreCase);
+            <tr>
+                <td>@item.Username @if (isSelf) { <span class="badge bg-info">You</span> }</td>
+                <td>@item.DisplayName</td>
+                <td>@item.RoleName</td>
+                <td>
+                    @if (item.IsActive)
+                    {
+                        <span class="badge bg-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Disabled</span>
+                    }
+                </td>
+                <td>@item.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.UserId" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="ResetPassword" asp-route-id="@item.UserId" class="btn btn-sm btn-info">Reset Password</a>
+                    @if (!isSelf)
+                    {
+                        <form asp-action="ToggleStatus" asp-route-id="@item.UserId" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="isActive" value="@(!item.IsActive)" />
+                            <button type="submit" class="btn btn-sm @(item.IsActive ? "btn-secondary" : "btn-success")">
+                                @(item.IsActive ? "Disable" : "Enable")
+                            </button>
+                        </form>
+                        <a asp-action="Delete" asp-route-id="@item.UserId" class="btn btn-sm btn-danger">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

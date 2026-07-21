@@ -1,17 +1,9 @@
+using Ecommerce_DBFirst.Interfaces;
 using Ecommerce_DBFirst.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Ecommerce_DBFirst.Services
 {
-    public interface ICategoryService
-    {
-        Task<List<Category>> GetAllCategoriesAsync();
-        Task<Category?> GetCategoryByIdAsync(int id);
-        Task AddCategoryAsync(Category category);
-        Task UpdateCategoryAsync(Category category);
-        Task DeleteCategoryAsync(Category category);
-    }
-
     public class CategoryService : ICategoryService
     {
         private readonly EcommerceDbFirstContext _context;

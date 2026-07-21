@@ -1,19 +1,11 @@
 using Ecommerce.Api.Data;
 using Ecommerce.Api.DTOs;
+using Ecommerce.Api.Interfaces;
 using Ecommerce.Api.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Ecommerce.Api.Services
 {
-    public interface IInventoryService
-    {
-        Task<List<InventoryDto>> GetAllAsync();
-        Task<InventoryDto?> GetByProductIdAsync(int productId);
-        Task<(bool IsSuccess, string? Error, InventoryDto? Data)> CreateAsync(CreateInventoryDto input);
-        Task<(bool IsSuccess, string? Error)> UpdateStockAsync(int productId, UpdateInventoryStockDto input);
-        Task<(bool IsSuccess, string? Error)> DeleteByProductIdAsync(int productId);
-    }
-
     public class InventoryService : IInventoryService
     {
         private readonly EcommerceApiContext _context;
