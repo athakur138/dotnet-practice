@@ -15,5 +15,8 @@ public class MappingProfile : Profile
         CreateMap<ProductFormVM, Product>()
             // Stock is managed via Inventory API module, not Product form.
             .ForMember(dest => dest.StockQuantity, opt => opt.Ignore());
+
+        CreateMap<User, UserListItemVM>()
+            .ForMember(dest => dest.RoleName, opt => opt.MapFrom(src => src.Role != null ? src.Role.RoleName : string.Empty));
     }
 }

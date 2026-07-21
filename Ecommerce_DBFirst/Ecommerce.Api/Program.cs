@@ -1,4 +1,5 @@
 using Ecommerce.Api.Data;
+using Ecommerce.Api.Interfaces;
 using Ecommerce.Api.Services;
 using Microsoft.EntityFrameworkCore;
 

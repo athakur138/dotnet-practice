@@ -1,4 +1,6 @@
+using Ecommerce_DBFirst.Interfaces;
 using Ecommerce_DBFirst.Models;
+using Ecommerce_DBFirst.Repositories;
 using Ecommerce_DBFirst.Services;
 using Ecommerce_DBFirst.Filters;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -14,8 +16,10 @@ builder.Services.AddControllersWithViews(options =>
     options.Filters.Add<GlobalExceptionFilter>();
 });
 builder.Services.AddAutoMapper(typeof(MappingProfile));
-builder.Services.Configure<AuthSettings>(builder.Configuration.GetSection("AuthSettings"));
-builder.Services.AddSingleton<IAuthService, AuthService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 builder.Services.AddHttpClient<IInventoryApiClient, InventoryApiClient>(client =>
 {
     var baseUrl = builder.Configuration["ApiSettings:InventoryBaseUrl"];

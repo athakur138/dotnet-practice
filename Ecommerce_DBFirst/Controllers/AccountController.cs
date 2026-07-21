@@ -1,5 +1,5 @@
 using System.Security.Claims;
-using Ecommerce_DBFirst.Services;
+using Ecommerce_DBFirst.Interfaces;
 using Ecommerce_DBFirst.ViewModels;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -46,7 +46,7 @@ namespace Ecommerce_DBFirst.Controllers
                 return View(model);
             }
 
-            var user = _authService.ValidateCredentials(model.Username, model.Password);
+            var user = await _authService.ValidateCredentialsAsync(model.Username, model.Password);
             if (user == null)
             {
                 _logger.LogWarning("Invalid login attempt for username: {Username}", model.Username);
@@ -58,7 +58,7 @@ namespace Ecommerce_DBFirst.Controllers
             {
                 new(ClaimTypes.Name, user.Username),
                 new("display_name", user.DisplayName),
-                new(ClaimTypes.Role, user.Role)
+                new(ClaimTypes.Role, user.Role.RoleName)
             };
 
             var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
@@ -72,7 +72,7 @@ namespace Ecommerce_DBFirst.Controllers
                 CookieAuthenticationDefaults.AuthenticationScheme,
                 new ClaimsPrincipal(claimsIdentity),
                 authProperties);
-            _logger.LogInformation("User login successful for username: {Username}, role: {Role}", user.Username, user.Role);
+            _logger.LogInformation("User login successful for username: {Username}, role: {Role}", user.Username, user.Role.RoleName);
 
             if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
             {
